@@ -1,7 +1,7 @@
 /* NOVA 2.0 : logique métier, sans accès au DOM (testable avec Node). Tout est stocké localement. */
 (function (g) {
 "use strict";
-const N = g.N = { version: "2.0.0" };
+const N = g.N = { version: "3.0.0" };
 const pad = n => String(n).padStart(2, "0");
 
 /* ---------- dates et utilitaires ---------- */

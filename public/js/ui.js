@@ -54,7 +54,7 @@ const SUB = ["rewards", "grades", "progress", "rem", "more"];
 N.nav = () => { const cur = N.S.v, b = (l, bot) => l.map(n => { const on = n[0] === cur || (bot && n[0] === "more" && SUB.includes(cur)); return `<button data-a="go" data-v="${n[0]}" class="${on ? "on" : ""}"${on ? ' aria-current="page"' : ""}>${N.ic(n[2])}<span>${n[1]}</span></button>`; }).join("");
   N.$("sb").innerHTML = N.brand() + b(NAV, false) + `<div class="me">${E(N.db.profile.name || "Élève")}${N.db.profile.level ? "<br>" + E(N.db.profile.level) : ""}</div>`; N.$("bn").innerHTML = b(BOT, true); };
 N.render = () => { N.nav(); const f = N.views[N.S.v] || N.views.home;
-  N.$("main").innerHTML = `<div class="top">${N.brand()}</div>` + (N.saveOk === false ? '<div class="card note">Impossible d’enregistrer sur cet appareil (stockage plein ou navigation privée). Exporte une sauvegarde dans Réglages.</div>' : "") + f();
+  N.$("main").innerHTML = `<div class="top">${N.brand()}</div>` + (N.saveOk === false ? '<div class="card note">Impossible d’enregistrer sur cet appareil (stockage plein ou navigation privée). Exporte une sauvegarde dans Mon espace.</div>' : "") + f();
   if (N.focusUpdate) N.focusUpdate(); };
 N.bind = () => {
   document.addEventListener("click", e => { if (e.target.id === "mod") return N.close(); const el = e.target.closest("[data-a]"); if (el && N.act[el.dataset.a]) N.act[el.dataset.a](el.dataset, el, e); });
