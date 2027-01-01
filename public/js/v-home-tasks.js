@@ -28,7 +28,7 @@ ${rt.length ? `<h2>Rappels du jour</h2><div class="g">${rt.map(r => `<div class=
 };
 N.act.toggle = d => { const r = N.toggleTask(d.id); if (!r) return;
   N.toast(r.unlocked.length ? "Récompense débloquée : " + r.unlocked[0].name : r.task.done ? "Tâche terminée, bien joué." : "Tâche rouverte."); N.render(); };
-N.act.removeDemo = () => N.confirm("Supprimer les données d’exemple ? Ton profil est conservé.", () => { N.Store.ad.set(N.Store.key + ".before-demo-removal", JSON.stringify(N.db)); N.db = N.emptyDb(N.db.profile); N.runReset(); N.save(); N.render(); }, "Supprimer");
+N.act.removeDemo = () => N.confirm("Supprimer les données d’exemple ? Ton profil est conservé.", () => { N.Store.ad.set(N.Store.key + ".before-demo-removal", JSON.stringify(N.db)); const n3 = N.db.nova3; N.db = N.emptyDb(N.db.profile); if (n3) N.db.nova3 = n3; N.runReset(); N.save(); N.render(); }, "Supprimer");
 
 /* ---------- tâches ---------- */
 N.views.tasks = () => { const S = N.S, all = N.db.tasks;
